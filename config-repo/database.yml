@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/lab10db?createDatabaseIfNotExist=true
+    username: root
+    password: '{cipher}15f7745318491e73fa35d18213ade5e708b391fab9fb0bea80e29cb2ebc7eeef'
+    hikari:
+      maximum-pool-size: 3

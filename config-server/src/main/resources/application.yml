@@ -1,0 +1,19 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  config:
+    # secrets.yml holds the decryption key and is not in Git
+    import: optional:file:./secrets.yml,optional:file:./config-server/secrets.yml
+  cloud:
+    config:
+      server:
+        git:
+          # A plain path (not file:) makes the server work on its own clone, never on your files
+          uri: ${CONFIG_GIT_URI:${user.dir}}
+          basedir: ${java.io.tmpdir}/lab10-config-repo
+          search-paths: config-repo
+          default-label: lab-10-microservices
+          force-pull: true

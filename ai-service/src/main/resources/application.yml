@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: ai-service
+  config:
+    import: configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    config:
+      name: ai-service,database

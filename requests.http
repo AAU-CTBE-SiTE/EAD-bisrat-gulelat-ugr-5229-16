@@ -1,0 +1,26 @@
+### All requests go through the API Gateway
+GET http://localhost:8080/api/customers
+
+###
+GET http://localhost:8080/api/products
+
+###
+GET http://localhost:8080/api/orders
+
+###
+GET http://localhost:8080/api/orders/customer/101
+
+###
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId": 104, "productId": 1, "quantity": 1}
+
+###
+GET http://localhost:8080/api/ai/ask?question=How many orders does customer 101 order?
+
+###
+POST http://localhost:8080/api/ai/ask
+Content-Type: application/json
+
+{"question": "Who orders what?"}
